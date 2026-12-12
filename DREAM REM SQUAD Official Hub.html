@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DREAM REM SQUAD | Official Fan Hub & Community</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        rem: {
+                            light: '#e0f2fe',
+                            sky: '#38bdf8',
+                            blue: '#0284c7',
+                            deep: '#020617',
+                            card: '#0f172a',
+                            pink: '#f472b6',
+                            oni: '#e11d48'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-40 bg-slate-950/85 backdrop-blur-md border-b border-sky-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-300 flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-snowflake text-slate-950 text-base"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wider bg-gradient-to-r from-sky-300 via-white to-blue-200 bg-clip-text text-transparent block leading-none">
+                            DREAM REM SQUAD
+                        </span>
+                        <span class="text-[10px] tracking-widest text-sky-400/80 uppercase font-semibold">Est. Lugunica • Live Guild</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-sky-400 transition-colors">About & Lore</a>
+                    <a href="#wallpapers" class="hover:text-sky-400 transition-colors">Wallpapers</a>
+                    <a href="#roster" class="hover:text-sky-400 transition-colors">Live Roster</a>
+                    <a href="#fan-art" class="hover:text-sky-400 transition-colors">Fan Art</a>
+                    <a href="#events" class="hover:text-sky-400 transition-colors">Events</a>
+                    <a href="#rules" class="hover:text-sky-400 transition-colors">Rules</a>
+                    <button onclick="openJoinModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-slate-950 font-bold shadow-lg shadow-sky-500/25 transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-user-plus text-xs"></i>
+                        <span>Join Squad</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button onclick="openJoinModal()" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">
+                        Join
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-sky-500/20 px-4 pt-2 pb-4 space-y-1.5">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-sky-400">About & Lore</a>
+            <a href="#wallpapers" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-sky-400">Wallpapers (Download)</a>
+            <a href="#roster" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-sky-400">Live Squad Roster</a>
+            <a href="#fan-art" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-sky-400">Fan Art & Archive</a>
+            <a href="#events" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-sky-400">Squad Events</a>
+            <a href="#rules" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-sky-400">Squad Rules</a>
+            <button onclick="openJoinModal()" class="w-full mt-2 px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm text-center">
+                Join DREAM REM SQUAD
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-20 left-1/4 w-80 h-80 bg-sky-500/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-semibold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Live Synced Community Portal</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                        Starting From Zero With <span class="bg-gradient-to-r from-sky-400 via-blue-300 to-indigo-300 bg-clip-text text-transparent">Unwavering Devotion</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Welcome to the official sanctuary for fans of Rem from <em>Re:Zero</em>. Enlist to claim your live Squad Member ID card, download high-resolution wallpapers, and appear on the public roster.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openJoinModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-slate-950 font-bold shadow-lg shadow-sky-500/30 transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span id="hero-join-label">Join the Squad Now</span>
+                        </button>
+                        <a href="#wallpapers" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-download text-sky-400"></i>
+                            <span>Download Wallpapers</span>
+                        </a>
+                        <button id="toggle-oni-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-rose-950/50 border border-rose-500/30 text-rose-300 font-medium transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-fire text-rose-400"></i>
+                            <span id="oni-btn-text">Oni Mode</span>
+                        </button>
+                    </div>
+
+                    <!-- Live Squad Counters -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-4 border-t border-slate-800/80">
+                        <div>
+                            <div class="flex items-center justify-center lg:justify-start space-x-2">
+                                <p id="member-count-display" class="text-2xl font-bold text-white">0</p>
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Live</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Squad Members</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-sky-400">100%</p>
+                            <p class="text-xs text-slate-400">Free Wallpapers</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-pink-400">Feb 2</p>
+                            <p class="text-xs text-slate-400">Rem's Birthday</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Card: Interactive Character & Squad Crest -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div id="hero-card" class="relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-slate-800/90 to-slate-900/95 border border-sky-500/30 p-6 shadow-2xl shadow-sky-950/50 transition-all duration-500">
+                        <div class="flex justify-between items-center mb-4">
+                            <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                                Maid of Roswaal Manor
+                            </span>
+                            <span class="text-slate-400 text-xs font-mono">DRS // NO. 02</span>
+                        </div>
+
+                        <!-- Vector Magic Circle + Crest -->
+                        <div class="relative aspect-square rounded-2xl bg-gradient-to-br from-sky-950 via-slate-900 to-blue-950 border border-sky-400/20 flex flex-col items-center justify-center overflow-hidden p-6">
+                            <svg class="w-52 h-52 text-sky-400/30 animate-spin" style="animation-duration: 30s;" viewBox="0 0 100 100" fill="none">
+                                <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" stroke-dasharray="4 2"/>
+                                <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.75"/>
+                                <polygon points="50,8 90,72 10,72" stroke="currentColor" stroke-width="0.75"/>
+                                <polygon points="50,92 90,28 10,28" stroke="currentColor" stroke-width="0.75"/>
+                            </svg>
+
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                                <div id="crest-icon" class="w-20 h-20 rounded-2xl bg-sky-500/20 border border-sky-400/40 backdrop-blur-sm flex items-center justify-center mb-3 shadow-lg transition-colors duration-500">
+                                    <i id="crest-symbol" class="fa-solid fa-droplet text-4xl text-sky-300"></i>
+                                </div>
+                                <h2 class="font-serif text-2xl font-bold text-white tracking-wide">レム • REM</h2>
+                                <p id="crest-subtitle" class="text-xs text-sky-300 mt-1">Water Magic & Morningstar Wielder</p>
+                            </div>
+                        </div>
+
+                        <!-- Active Member Badge Preview -->
+                        <div id="member-card-preview" class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400">Your Squad Status</p>
+                                <p id="user-badge-name" class="text-sm font-semibold text-slate-200">Not Enlisted Yet</p>
+                            </div>
+                            <button onclick="openJoinModal()" id="card-action-btn" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-semibold transition-colors">
+                                Enlist Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Founding Members Roster Section -->
+    <section id="roster" class="py-16 bg-slate-900/80 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center space-x-2 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Real-Time Community Directory</span>
+                    </div>
+                    <h2 class="font-serif text-3xl font-bold text-white mt-1">Live Squad Roster</h2>
+                </div>
+                <button onclick="openJoinModal()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition-all self-start">
+                    <i class="fa-solid fa-plus mr-1.5"></i>Claim Your Spot
+                </button>
+            </div>
+
+            <div id="live-roster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated in real time from Firestore -->
+                <div class="col-span-full rounded-2xl bg-slate-950/60 border border-dashed border-slate-800 p-8 text-center">
+                    <p class="text-slate-400 text-sm">Connecting to live Squad directory...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallpapers Section -->
+    <section id="wallpapers" class="py-20 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">HD Art & Backgrounds</span>
+                    <h2 class="font-serif text-3xl font-bold text-white mt-1">Official Squad Wallpapers</h2>
+                    <p class="text-slate-400 text-sm mt-2 max-w-xl">
+                        Click any download button below to render and save crisp, high-resolution custom wallpapers directly to your device.
+                    </p>
+                </div>
+                <!-- Resolution Filter -->
+                <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 self-start">
+                    <button onclick="setWallpaperDevice('desktop')" id="wp-btn-desktop" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition-all">
+                        <i class="fa-solid fa-desktop mr-1.5"></i>Desktop (1920×1080)
+                    </button>
+                    <button onclick="setWallpaperDevice('mobile')" id="wp-btn-mobile" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-mobile-screen mr-1.5"></i>Mobile (1080×1920)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wallpaper Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Wallpaper 1: Starlight Maid -->
+                <div class="group rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-sky-500/50 transition-all shadow-xl flex flex-col">
+                    <div class="relative aspect-video bg-gradient-to-br from-sky-900 via-slate-900 to-indigo-950 p-6 flex flex-col items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,_#38bdf8_1px,_transparent_1px)] [background-size:20px_20px]"></div>
+                        <i class="fa-solid fa-snowflake text-5xl text-sky-300 mb-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-serif text-xl font-bold text-white tracking-widest">STARLIGHT REM</span>
+                        <span class="text-xs text-sky-300 mt-1">Ice Magic Edition</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-white">Moonlit Roswaal Terrace</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300">PNG HD</span>
+                            </div>
+                            <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">
+                                Deep midnight blue gradient with glowing ice crystal geometry and Rem's signature emblem.
+                            </p>
+                        </div>
+                        <button onclick="downloadWallpaper('starlight', 'Starlight_Rem_Wallpaper')" class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center space-x-2 shadow-lg shadow-sky-500/20">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Wallpaper</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wallpaper 2: Crimson Oni Awakening -->
+                <div class="group rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-rose-500/50 transition-all shadow-xl flex flex-col">
+                    <div class="relative aspect-video bg-gradient-to-br from-rose-950 via-slate-900 to-purple-950 p-6 flex flex-col items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_center,_#fb7185_1px,_transparent_1px)] [background-size:20px_20px]"></div>
+                        <i class="fa-solid fa-fire-flame-curved text-5xl text-rose-400 mb-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-serif text-xl font-bold text-white tracking-widest">AWAKENED ONI</span>
+                        <span class="text-xs text-rose-300 mt-1">Single Horn Surge</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-white">Crimson Oni Awakening</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300">PNG HD</span>
+                            </div>
+                            <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">
+                                High-contrast crimson and obsidian aura celebrating Rem's fierce Oni bloodline and Morningstar strength.
+                            </p>
+                        </div>
+                        <button onclick="downloadWallpaper('oni', 'Awakened_Oni_Rem_Wallpaper')" class="w-full py-3 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm transition-all flex items-center justify-center space-x-2 shadow-lg shadow-rose-500/20">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Wallpaper</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wallpaper 3: Twin Sisters (Rem & Ram) -->
+                <div class="group rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-pink-500/50 transition-all shadow-xl flex flex-col">
+                    <div class="relative aspect-video bg-gradient-to-r from-sky-900 via-slate-900 to-pink-900 p-6 flex flex-col items-center justify-center overflow-hidden">
+                        <div class="flex items-center space-x-4 mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-droplet text-4xl text-sky-300"></i>
+                            <i class="fa-solid fa-heart text-3xl text-white"></i>
+                            <i class="fa-solid fa-wind text-4xl text-pink-300"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white tracking-widest">TWIN DEVOTION</span>
+                        <span class="text-xs text-pink-200 mt-1">Rem & Ram Duo Crest</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-white">Twin Maid Harmony</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-500/15 text-pink-300">PNG HD</span>
+                            </div>
+                            <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">
+                                Dual sky-blue and sakura-pink aesthetic honoring the unbreakable bond between Rem and Ram.
+                            </p>
+                        </div>
+                        <button onclick="downloadWallpaper('twins', 'Twin_Devotion_Rem_Ram_Wallpaper')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-pink-500 hover:opacity-95 text-slate-950 font-bold text-sm transition-all flex items-center justify-center space-x-2 shadow-lg">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Wallpaper</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Character About, Abilities & History Section -->
+    <section id="about" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Character Dossier</span>
+                <h2 class="font-serif text-3xl font-bold text-white mt-1">About Rem & Squad History</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                    From her origins in the Oni Village to becoming the heart of the DREAM REM SQUAD community.
+                </p>
+            </div>
+
+            <!-- Interactive Ability & Lore Switcher -->
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-10 shadow-xl mb-10">
+                <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-800 pb-4">
+                    <button onclick="switchAbilityTab('magic')" id="tab-magic" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-slate-950 transition-all">
+                        Water & Ice Magic
+                    </button>
+                    <button onclick="switchAbilityTab('weapon')" id="tab-weapon" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Iron Morningstar
+                    </button>
+                    <button onclick="switchAbilityTab('oni')" id="tab-oni" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Oni Bloodline
+                    </button>
+                    <button onclick="switchAbilityTab('history')" id="tab-history" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Squad History
+                    </button>
+                </div>
+
+                <div id="ability-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fan Art & Community Archive Section -->
+    <section id="fan-art" class="py-20 bg-slate-900/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Shared Live Gallery</span>
+                    <h2 class="font-serif text-3xl font-bold text-white mt-1">Fan Art & Quote Archive</h2>
+                </div>
+                <button onclick="openFanArtModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-500/30 text-sky-300 text-sm font-semibold transition-all flex items-center space-x-2 self-start">
+                    <i class="fa-solid fa-palette"></i>
+                    <span>Submit Fan Tribute</span>
+                </button>
+            </div>
+
+            <!-- Fan Art / Tribute Cards -->
+            <div id="fan-art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated in real time from Firestore -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Community Rules Section -->
+    <section id="events" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Left: Upcoming Squad Events -->
+            <div class="lg:col-span-7 space-y-6">
+                <div>
+                    <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Calendar & Watch Parties</span>
+                    <h2 class="font-serif text-3xl font-bold text-white mt-1">Squad Events</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Event 1 -->
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex flex-col items-center justify-center text-sky-300 shrink-0">
+                                <span class="text-[10px] font-bold uppercase">FEB</span>
+                                <span class="text-lg font-extrabold leading-none">02</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white">Rem & Ram Twin Birthday Festival</h3>
+                                <p class="text-xs text-slate-400 mt-1">Annual fan art showcase, wallpaper drop, and community rewatch marathon.</p>
+                            </div>
+                        </div>
+                        <button onclick="rsvpEvent(this, 'Rem & Ram Twin Birthday Festival')" class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-semibold text-xs transition-all shrink-0">
+                            RSVP Reminder
+                        </button>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex flex-col items-center justify-center text-indigo-300 shrink-0">
+                                <span class="text-[10px] font-bold uppercase">WEEKLY</span>
+                                <span class="text-sm font-extrabold leading-none">SAT</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white">Re:Zero Arc Rewatch & Trivia Night</h3>
+                                <p class="text-xs text-slate-400 mt-1">Test your knowledge of Lugunica lore and earn exclusive Squad ranks.</p>
+                            </div>
+                        </div>
+                        <button onclick="rsvpEvent(this, 'Re:Zero Arc Rewatch & Trivia Night')" class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500 text-indigo-300 hover:text-white font-semibold text-xs transition-all shrink-0">
+                            RSVP Reminder
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Squad Rules -->
+            <div id="rules" class="lg:col-span-5">
+                <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 h-full">
+                    <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Community Code</span>
+                    <h2 class="font-serif text-2xl font-bold text-white mt-1 mb-5">DREAM REM SQUAD Rules</h2>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li class="flex items-start space-x-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                            <span><strong>Respect All Fans:</strong> No character wars! We celebrate Rem while respecting Emilia, Ram, and all Re:Zero characters.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                            <span><strong>Credit Fan Artists:</strong> Always credit original creators when sharing illustrations in the archive.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                            <span><strong>Tag Light Novel Spoilers:</strong> Keep discussions welcoming for both anime-only viewers and novel readers.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                            <span><strong>Keep It Wholesome:</strong> Maintain a friendly, supportive atmosphere worthy of Roswaal Manor.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-12 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <p class="font-serif text-slate-200 font-bold tracking-wider text-base">DREAM REM SQUAD</p>
+            <p class="max-w-md mx-auto text-xs text-slate-400">
+                Fan-made community hub inspired by <em>Re:Zero − Starting Life in Another World</em>. Built with devotion.
+            </p>
+            <div class="pt-2">
+                <button onclick="openJoinModal()" class="text-sky-400 hover:text-sky-300 text-xs font-semibold underline underline-offset-4">
+                    Join the Squad & Claim Your Official Member Card
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WORKING JOIN SQUAD MODAL + MEMBER ID GENERATOR -->
+    <div id="join-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-sky-500/40 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeJoinModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Step 1: Join Form -->
+            <div id="join-form-view">
+                <div class="flex items-center space-x-2 text-sky-400 text-xs font-bold uppercase tracking-widest mb-1">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <span>Official Enlistment</span>
+                </div>
+                <h2 class="font-serif text-2xl font-bold text-white mb-2">Join DREAM REM SQUAD</h2>
+                <p class="text-slate-400 text-xs mb-6">Complete your registration to claim your official Member ID card and join the live Squad roster.</p>
+
+                <form id="squad-join-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Squad Nickname / Handle *</label>
+                        <input type="text" id="join-username" required maxlength="24" placeholder="e.g., BlueOniGuardian" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-sm text-white">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Preferred Division</label>
+                            <select id="join-division" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-sm text-white">
+                                <option value="Water Magic Corps">Water Magic Corps</option>
+                                <option value="Morningstar Vanguard">Morningstar Vanguard</option>
+                                <option value="Roswaal Manor Staff">Roswaal Manor Staff</option>
+                                <option value="Fan Art & Lore Guild">Fan Art & Lore Guild</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Favorite Rem Moment</label>
+                            <select id="join-moment" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-sm text-white">
+                                <option value="Ep 18: From Zero">Ep 18: "From Zero"</option>
+                                <option value="Mabeast Forest Rescue">Mabeast Forest Rescue</option>
+                                <option value="White Whale Battle">White Whale Battle</option>
+                                <option value="Manor Tea Time">Manor Tea Time</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Short Squad Motto (Optional)</label>
+                        <input type="text" id="join-motto" maxlength="60" placeholder="Starting from zero with Rem!" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-sm text-white">
+                    </div>
+
+                    <button type="submit" id="join-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/25 transition-all">
+                        Complete Enlistment & Generate ID Card
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Generated Member ID Card View -->
+            <div id="join-success-view" class="hidden space-y-5 text-center">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Official Squad Member!</span>
+                </div>
+
+                <!-- Visual Member Card -->
+                <div id="generated-id-card" class="rounded-2xl bg-gradient-to-br from-sky-900 via-slate-900 to-indigo-950 border border-sky-400/50 p-5 text-left shadow-xl relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="font-serif text-sm font-bold text-sky-300 tracking-wider">DREAM REM SQUAD</p>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-widest">Official Member Pass</p>
+                        </div>
+                        <span id="id-card-number" class="px-2.5 py-1 rounded-lg bg-slate-950/70 font-mono text-xs text-sky-300 border border-sky-500/30">#DRS-0001</span>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-400">Member Name</p>
+                        <p id="id-card-name" class="text-xl font-bold text-white">Member</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-sky-400/20 text-xs">
+                        <div>
+                            <p class="text-slate-400 text-[10px] uppercase">Division</p>
+                            <p id="id-card-division" class="text-sky-200 font-semibold">Water Magic Corps</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-[10px] uppercase">Favorite Arc</p>
+                            <p id="id-card-moment" class="text-sky-200 font-semibold">Ep 18: "From Zero"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="downloadMemberCardPNG()" class="flex-1 py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download ID Card (PNG)</span>
+                    </button>
+                    <button onclick="resetJoinForm()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs">
+                        Update Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBMIT FAN TRIBUTE MODAL -->
+    <div id="fanart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-md rounded-3xl bg-slate-900 border border-sky-500/40 p-6 shadow-2xl">
+            <button onclick="closeFanArtModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-white mb-1">Add Fan Tribute to Archive</h3>
+            <p class="text-xs text-slate-400 mb-4">Your tribute will appear live for all DREAM REM SQUAD visitors.</p>
+            <form id="fanart-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tribute Title *</label>
+                    <input type="text" id="art-title" required maxlength="40" placeholder="e.g., Starlight Maid Sketch" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Creator Handle *</label>
+                    <input type="text" id="art-author" required maxlength="24" placeholder="@YourName" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Theme Style</label>
+                    <select id="art-theme" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                        <option value="sky">Sky Blue Ice Magic</option>
+                        <option value="rose">Crimson Oni Awakening</option>
+                        <option value="pink">Rem & Ram Twin Harmony</option>
+                    </select>
+                </div>
+                <button type="submit" id="fanart-submit-btn" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">
+                    Publish to Live Gallery
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden HTML5 Canvas used to generate real downloadable HD Wallpapers & Member IDs -->
+    <canvas id="export-canvas" class="hidden"></canvas>
+
+    <!-- Live Sync & Interactive Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, updateDoc, increment, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- 1. Toast Notification Helper ---
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'success' ? 'border-emerald-500/50 bg-slate-900/95 text-emerald-300' : 'border-sky-500/50 bg-slate-900/95 text-sky-200';
+            const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-snowflake text-sky-400';
+
+            toast.className = `pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-2xl border ${borderClass} shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        };
+
+        // --- 2. Escape HTML helper to prevent XSS on user-submitted names ---
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- 3. Initialize Real-Time Cloud Sync (Firestore + Auth) ---
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let currentMember = null;
+        let allMembersList = [];
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dream-rem-squad';
+
+        async function initLiveSync() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    renderEmptyRoster();
+                    renderFanArtGrid([]);
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate FIRST before any Firestore queries (Rule 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                // Listen to Live Squad Members Collection (Rule 1 & Rule 2)
+                const membersCol = collection(db, 'artifacts', appId, 'public', 'data', 'squad_members');
+                onSnapshot(membersCol, (snapshot) => {
+                    const members = [];
+                    snapshot.forEach((docSnap) => {
+                        members.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+
+                    // Sort in JavaScript memory by joinedAt ascending (Rule 2)
+                    members.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+                    allMembersList = members;
+
+                    // Update live global member counter
+                    document.getElementById('member-count-display').textContent = members.length.toLocaleString();
+
+                    // Check if current authenticated user already enlisted
+                    const existing = members.find(m => m.id === currentUser.uid);
+                    if (existing) {
+                        currentMember = existing;
+                        applyMemberState(existing);
+                    }
+
+                    renderLiveRoster(members);
+                }, (error) => {
+                    console.error("Roster sync error:", error);
+                });
+
+                // Listen to Live Fan Art Tributes Collection (Rule 1 & Rule 2)
+                const tributesCol = collection(db, 'artifacts', appId, 'public', 'data', 'fan_tributes');
+                onSnapshot(tributesCol, (snapshot) => {
+                    const tributes = [];
+                    snapshot.forEach((docSnap) => {
+                        tributes.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    // Sort newest first in memory
+                    tributes.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderFanArtGrid(tributes);
+                }, (error) => {
+                    console.error("Tributes sync error:", error);
+                });
+
+            } catch (err) {
+                console.error("Initialization error:", err);
+                renderEmptyRoster();
+                renderFanArtGrid([]);
+            }
+        }
+
+        function renderEmptyRoster() {
+            document.getElementById('live-roster-grid').innerHTML = `
+                <div class="col-span-full rounded-2xl bg-slate-950/60 border border-dashed border-slate-800 p-8 text-center space-y-2">
+                    <p class="text-white font-semibold text-sm">0 Members Enlisted So Far — Start From Zero!</p>
+                    <p class="text-slate-400 text-xs">Be the very first Founding Member (#DRS-0001) on the live DREAM REM SQUAD roster.</p>
+                </div>
+            `;
+        }
+
+        function renderLiveRoster(members) {
+            const grid = document.getElementById('live-roster-grid');
+            if (!members.length) {
+                renderEmptyRoster();
+                return;
+            }
+
+            grid.innerHTML = members.map((m) => {
+                const isMe = currentUser && m.id === currentUser.uid;
+                const borderStyle = isMe ? 'border-sky-400/60 bg-sky-950/20' : 'border-slate-800 bg-slate-950/80';
+                return `
+                    <div class="rounded-2xl border ${borderStyle} p-4 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-mono text-[11px] font-bold">
+                                ${escapeHtml(m.memberId || '#DRS-0001')}
+                            </span>
+                            ${isMe ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">You</span>' : '<i class="fa-solid fa-snowflake text-sky-500/40 text-xs"></i>'}
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-sm truncate">${escapeHtml(m.username)}</h3>
+                            <p class="text-[11px] text-sky-400 font-medium">${escapeHtml(m.division)}</p>
+                        </div>
+                        <p class="text-[11px] text-slate-400 italic truncate">"${escapeHtml(m.motto || 'Starting from zero with Rem!')}"</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 4. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- 5. Hero Oni Mode Toggle ---
+        let isOniMode = false;
+        const toggleOniBtn = document.getElementById('toggle-oni-btn');
+        const oniBtnText = document.getElementById('oni-btn-text');
+        const heroCard = document.getElementById('hero-card');
+        const statusBadge = document.getElementById('status-badge');
+        const crestIcon = document.getElementById('crest-icon');
+        const crestSymbol = document.getElementById('crest-symbol');
+        const crestSubtitle = document.getElementById('crest-subtitle');
+
+        toggleOniBtn.addEventListener('click', () => {
+            isOniMode = !isOniMode;
+            if (isOniMode) {
+                oniBtnText.textContent = "Maid Mode";
+                heroCard.classList.replace('border-sky-500/30', 'border-rose-500/60');
+                statusBadge.textContent = "AWAKENED ONI FORM";
+                statusBadge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+                crestIcon.className = "w-20 h-20 rounded-2xl bg-rose-500/20 border border-rose-400/50 backdrop-blur-sm flex items-center justify-center mb-3 shadow-lg shadow-rose-500/30 transition-colors duration-500";
+                crestSymbol.className = "fa-solid fa-fire-flame-curved text-4xl text-rose-400";
+                crestSubtitle.textContent = "Single Horn Manifested • Mana Surge";
+                crestSubtitle.className = "text-xs text-rose-300 mt-1";
+                window.showToast("Oni Mode Activated! Mana output surged.", "info");
+            } else {
+                oniBtnText.textContent = "Oni Mode";
+                heroCard.classList.replace('border-rose-500/60', 'border-sky-500/30');
+                statusBadge.textContent = "Maid of Roswaal Manor";
+                statusBadge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30";
+                crestIcon.className = "w-20 h-20 rounded-2xl bg-sky-500/20 border border-sky-400/40 backdrop-blur-sm flex items-center justify-center mb-3 shadow-lg transition-colors duration-500";
+                crestSymbol.className = "fa-solid fa-droplet text-4xl text-sky-300";
+                crestSubtitle.textContent = "Water Magic & Morningstar Wielder";
+                crestSubtitle.className = "text-xs text-sky-300 mt-1";
+            }
+        });
+
+        // --- 6. WORKING WALLPAPER GENERATOR & INSTANT DOWNLOAD ---
+        let selectedWallpaperDevice = 'desktop';
+
+        window.setWallpaperDevice = function(device) {
+            selectedWallpaperDevice = device;
+            const btnDesktop = document.getElementById('wp-btn-desktop');
+            const btnMobile = document.getElementById('wp-btn-mobile');
+            if (device === 'desktop') {
+                btnDesktop.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition-all";
+                btnMobile.className = "px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all";
+            } else {
+                btnMobile.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition-all";
+                btnDesktop.className = "px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all";
+            }
+        };
+
+        window.downloadWallpaper = function(theme, baseFilename) {
+            const canvas = document.getElementById('export-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const width = selectedWallpaperDevice === 'desktop' ? 1920 : 1080;
+            const height = selectedWallpaperDevice === 'desktop' ? 1080 : 1920;
+            canvas.width = width;
+            canvas.height = height;
+
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            if (theme === 'starlight') {
+                grad.addColorStop(0, '#020617');
+                grad.addColorStop(0.5, '#0c4a6e');
+                grad.addColorStop(1, '#1e1b4b');
+            } else if (theme === 'oni') {
+                grad.addColorStop(0, '#090d16');
+                grad.addColorStop(0.5, '#881337');
+                grad.addColorStop(1, '#1e1b4b');
+            } else {
+                grad.addColorStop(0, '#0c4a6e');
+                grad.addColorStop(0.5, '#0f172a');
+                grad.addColorStop(1, '#831843');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            const cx = width / 2;
+            const cy = height / 2;
+            const radius = Math.min(width, height) * 0.28;
+
+            ctx.save();
+            ctx.strokeStyle = theme === 'oni' ? 'rgba(251, 113, 133, 0.35)' : 'rgba(56, 189, 248, 0.35)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.setLineDash([16, 10]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.beginPath();
+            for (let i = 0; i < 3; i++) {
+                const angle = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+                const x = cx + radius * Math.cos(angle);
+                const y = cy + radius * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.beginPath();
+            for (let i = 0; i < 3; i++) {
+                const angle = (i * 2 * Math.PI) / 3 + Math.PI / 2;
+                const x = cx + radius * Math.cos(angle);
+                const y = cy + radius * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${Math.round(radius * 0.28)}px Georgia, serif`;
+            ctx.fillText('レム • REM', cx, cy + 12);
+
+            ctx.fillStyle = theme === 'oni' ? '#fda4af' : '#7dd3fc';
+            ctx.font = `600 ${Math.round(radius * 0.09)}px sans-serif`;
+            const subtitle = theme === 'starlight'
+                ? 'DREAM REM SQUAD • ICE MAGIC EDITION'
+                : theme === 'oni'
+                ? 'DREAM REM SQUAD • AWAKENED ONI FORM'
+                : 'DREAM REM SQUAD • TWIN DEVOTION';
+            ctx.fillText(subtitle, cx, cy + radius * 0.28);
+
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `${baseFilename}_${width}x${height}.png`;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            window.showToast(`Downloaded ${baseFilename} (${width}×${height} PNG)!`, 'success');
+        };
+
+        // --- 7. WORKING JOIN SQUAD MODAL & LIVE ROSTER REGISTRATION ---
+        window.openJoinModal = function() {
+            const modal = document.getElementById('join-modal');
+            if (currentMember) {
+                document.getElementById('join-form-view').classList.add('hidden');
+                document.getElementById('join-success-view').classList.remove('hidden');
+            } else {
+                document.getElementById('join-form-view').classList.remove('hidden');
+                document.getElementById('join-success-view').classList.add('hidden');
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeJoinModal = function() {
+            const modal = document.getElementById('join-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.resetJoinForm = function() {
+            if (currentMember) {
+                document.getElementById('join-username').value = currentMember.username || '';
+                document.getElementById('join-division').value = currentMember.division || 'Water Magic Corps';
+                document.getElementById('join-moment').value = currentMember.moment || 'Ep 18: From Zero';
+                document.getElementById('join-motto').value = currentMember.motto || '';
+            }
+            document.getElementById('join-form-view').classList.remove('hidden');
+            document.getElementById('join-success-view').classList.add('hidden');
+        };
+
+        document.getElementById('squad-join-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!db || !currentUser) return;
+
+            const submitBtn = document.getElementById('join-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Enlisting...";
+
+            try {
+                const username = document.getElementById('join-username').value.trim();
+                const division = document.getElementById('join-division').value;
+                const moment = document.getElementById('join-moment').value;
+                const motto = document.getElementById('join-motto').value.trim() || "Starting from zero with Rem!";
+
+                // Preserve existing badge number if editing, otherwise assign next sequential badge
+                let badgeNumber = currentMember ? currentMember.memberId : null;
+                if (!badgeNumber) {
+                    const nextNum = allMembersList.length + 1;
+                    badgeNumber = `#DRS-${String(nextNum).padStart(4, '0')}`;
+                }
+
+                const memberData = {
+                    username,
+                    division,
+                    moment,
+                    motto,
+                    memberId: badgeNumber,
+                    joinedAt: currentMember ? currentMember.joinedAt : Date.now()
+                };
+
+                const memberDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'squad_members', currentUser.uid);
+                await setDoc(memberDocRef, memberData);
+
+                currentMember = { id: currentUser.uid, ...memberData };
+                applyMemberState(currentMember);
+                window.showToast(`Welcome to DREAM REM SQUAD, ${username} (${badgeNumber})!`, 'success');
+            } catch (err) {
+                console.error("Join error:", err);
+                window.showToast("Could not complete enlistment. Please try again.", "info");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Complete Enlistment & Generate ID Card";
+            }
+        });
+
+        function applyMemberState(member) {
+            document.getElementById('id-card-name').textContent = member.username;
+            document.getElementById('id-card-division').textContent = member.division;
+            document.getElementById('id-card-moment').textContent = member.moment;
+            document.getElementById('id-card-number').textContent = member.memberId;
+
+            document.getElementById('join-form-view').classList.add('hidden');
+            document.getElementById('join-success-view').classList.remove('hidden');
+
+            document.getElementById('user-badge-name').textContent = `${member.username} (${member.memberId})`;
+            document.getElementById('card-action-btn').innerHTML = `View ID <i class="fa-solid fa-id-badge ml-1"></i>`;
+            document.getElementById('hero-join-label').textContent = `Member ${member.memberId}`;
+        }
+
+        window.downloadMemberCardPNG = function() {
+            if (!currentMember) return;
+            const canvas = document.getElementById('export-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 1000;
+            canvas.height = 600;
+
+            const grad = ctx.createLinearGradient(0, 0, 1000, 600);
+            grad.addColorStop(0, '#020617');
+            grad.addColorStop(0.6, '#0369a1');
+            grad.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1000, 600);
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(24, 24, 952, 552);
+
+            ctx.fillStyle = '#7dd3fc';
+            ctx.font = 'bold 30px Georgia, serif';
+            ctx.fillText('DREAM REM SQUAD // OFFICIAL PASS', 60, 90);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 54px sans-serif';
+            ctx.fillText(currentMember.username, 60, 220);
+
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = '26px sans-serif';
+            ctx.fillText(`Member ID: ${currentMember.memberId}`, 60, 280);
+            ctx.fillText(`Division: ${currentMember.division}`, 60, 340);
+            ctx.fillText(`Favorite Moment: ${currentMember.moment}`, 60, 400);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'italic 22px sans-serif';
+            ctx.fillText(`"${currentMember.motto}"`, 60, 500);
+
+            const link = document.createElement('a');
+            link.download = `DREAM_REM_SQUAD_${currentMember.username}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            window.showToast("Official Member ID Card saved as PNG!", "success");
+        };
+
+        // --- 8. Abilities & Squad History Tabs ---
+        const abilitiesData = {
+            magic: {
+                title: "Water & Ice Magic (Huma / Al Huma)",
+                badge: "Elemental Affinity",
+                description: "Rem excels in Water Magic, combining defensive water barriers (Huma), healing arts, and razor-sharp ice projectiles (Al Huma) to control the battlefield.",
+                stats: [
+                    { label: "Offensive Ice Spells", value: "85%" },
+                    { label: "Healing Proficiency", value: "80%" },
+                    { label: "Mana Control", value: "88%" }
+                ],
+                icon: "fa-icicles"
+            },
+            weapon: {
+                title: "Spiked Iron Morningstar",
+                badge: "Signature Weapon",
+                description: "Wielded with superhuman Oni strength, Rem's chained iron flail delivers devastating mid-range strikes capable of shattering boulders and Mabeasts.",
+                stats: [
+                    { label: "Destructive Impact", value: "95%" },
+                    { label: "Mid-Range Reach", value: "90%" },
+                    { label: "Swing Velocity", value: "92%" }
+                ],
+                icon: "fa-bahai"
+            },
+            oni: {
+                title: "Oni Bloodline & Single Horn",
+                badge: "Demon Heritage",
+                description: "Manifesting a glowing white horn on her forehead allows Rem to absorb ambient mana, dramatically multiplying her physical strength and agility.",
+                stats: [
+                    { label: "Physical Strength", value: "98%" },
+                    { label: "Mana Absorption", value: "94%" },
+                    { label: "Agility & Reflexes", value: "93%" }
+                ],
+                icon: "fa-bolt"
+            },
+            history: {
+                title: "History of DREAM REM SQUAD",
+                badge: "Community Archive",
+                description: "Inspired by Rem's iconic 'From Zero' speech in Episode 18, DREAM REM SQUAD unites artists, wallpaper designers, and lore enthusiasts across the globe.",
+                stats: [
+                    { label: "Community Devotion", value: "100%" },
+                    { label: "Archive Preservation", value: "96%" },
+                    { label: "Event Activity", value: "91%" }
+                ],
+                icon: "fa-landmark"
+            }
+        };
+
+        window.switchAbilityTab = function(key) {
+            const data = abilitiesData[key];
+            ['magic', 'weapon', 'oni', 'history'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = t === key
+                    ? "px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-slate-950 transition-all"
+                    : "px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all";
+            });
+
+            const statsHtml = data.stats.map(stat => `
+                <div>
+                    <div class="flex justify-between text-xs font-medium mb-1">
+                        <span class="text-slate-300">${stat.label}</span>
+                        <span class="text-sky-400">${stat.value}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-sky-500 to-blue-400 rounded-full" style="width: ${stat.value}"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('ability-content').innerHTML = `
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                        ${data.badge}
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">${data.title}</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${data.description}</p>
+                </div>
+                <div class="lg:col-span-5 bg-slate-950/70 rounded-2xl p-6 border border-slate-800 space-y-4">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-400">
+                            <i class="fa-solid ${data.icon} text-lg"></i>
+                        </div>
+                        <span class="font-semibold text-white text-sm uppercase tracking-wider">Squad Metrics</span>
+                    </div>
+                    ${statsHtml}
+                </div>
+            `;
+        };
+        window.switchAbilityTab('magic');
+
+        // --- 9. Live Fan Art Tributes & Likes ---
+        const likedTributeIds = new Set();
+
+        function renderFanArtGrid(tributes) {
+            const grid = document.getElementById('fan-art-grid');
+            if (!tributes.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-3xl bg-slate-900/80 border border-dashed border-slate-700 p-10 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 mx-auto">
+                            <i class="fa-solid fa-feather-pointed text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white">No Community Tributes Yet — Start From Zero!</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
+                            Be the very first member to post a Rem quote, tribute title, or artwork dedication to the live DREAM REM SQUAD archive.
+                        </p>
+                        <button onclick="openFanArtModal()" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add First Tribute</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = tributes.map(item => {
+                const bgClass = item.theme === 'oni'
+                    ? 'from-rose-950 via-slate-900 to-purple-950'
+                    : item.theme === 'pink'
+                    ? 'from-sky-900 via-slate-900 to-pink-900'
+                    : 'from-sky-900 via-blue-900 to-slate-800';
+                const isLiked = likedTributeIds.has(item.id);
+                const btnStyle = isLiked
+                    ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
+                    : 'bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400';
+
+                return `
+                    <div class="rounded-2xl bg-slate-900 border border-sky-500/30 p-5 space-y-4">
+                        <div class="h-44 rounded-xl bg-gradient-to-tr ${bgClass} flex flex-col items-center justify-center border border-sky-500/20">
+                            <i class="fa-solid fa-sparkles text-4xl text-sky-300 mb-2"></i>
+                            <span class="font-serif text-sm text-white tracking-wider text-center px-3">${escapeHtml(item.title)}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-white text-sm">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs text-slate-400">By ${escapeHtml(item.author)}</p>
+                            </div>
+                            <button onclick="likeArt('${item.id}')" class="px-3 py-1.5 rounded-lg ${btnStyle} text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-heart mr-1"></i><span>${item.likes || 1}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.likeArt = async function(tributeId) {
+            if (!db || !currentUser || likedTributeIds.has(tributeId)) return;
+            likedTributeIds.add(tributeId);
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'fan_tributes', tributeId);
+                await updateDoc(ref, { likes: increment(1) });
+            } catch (err) {
+                console.error("Like update error:", err);
+            }
+        };
+
+        window.openFanArtModal = function() {
+            const modal = document.getElementById('fanart-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeFanArtModal = function() {
+            const modal = document.getElementById('fanart-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        document.getElementById('fanart-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!db || !currentUser) return;
+
+            const submitBtn = document.getElementById('fanart-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Publishing...";
+
+            try {
+                const title = document.getElementById('art-title').value.trim();
+                const author = document.getElementById('art-author').value.trim();
+                const theme = document.getElementById('art-theme').value;
+
+                const tributesCol = collection(db, 'artifacts', appId, 'public', 'data', 'fan_tributes');
+                await addDoc(tributesCol, {
+                    title,
+                    author,
+                    theme,
+                    likes: 1,
+                    createdAt: Date.now(),
+                    authorUid: currentUser.uid
+                });
+
+                this.reset();
+                window.closeFanArtModal();
+                window.showToast("Your tribute was published to the live gallery!", "success");
+            } catch (err) {
+                console.error("Tribute submit error:", err);
+                window.showToast("Failed to publish tribute. Please try again.", "info");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Publish to Live Gallery";
+            }
+        });
+
+        // --- 10. Event RSVP Button ---
+        window.rsvpEvent = function(btn, eventName) {
+            btn.textContent = "RSVP Confirmed ✓";
+            btn.className = "px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold text-xs shrink-0";
+            window.showToast(`Reminder set for ${eventName}!`, "success");
+        };
+
+        // Start real-time sync on load
+        initLiveSync();
+    </script>
+</body>
+</html>
